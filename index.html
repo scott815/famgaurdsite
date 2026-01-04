@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FamGuard - Protect Your Family from Deepfake Voice Scams</title>
+    <meta name="description" content="Stop deepfake scammers from impersonating your loved ones. FamGuard uses simple challenge questions to verify callers instantly.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background: #ffffff;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Navigation */
+        nav {
+            padding: 20px 0;
+            background: #ffffff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            color: #2563eb;
+            text-decoration: none;
+        }
+        
+        .nav-cta {
+            background: #2563eb;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+        
+        .nav-cta:hover {
+            background: #1d4ed8;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .hero .subtitle {
+            font-size: 22px;
+            margin-bottom: 40px;
+            opacity: 0.95;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .hero-cta {
+            display: inline-flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        .cta-button {
+            background: #ffffff;
+            color: #2563eb;
+            padding: 18px 40px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 18px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 30px rgba(0,0,0,0.2);
+        }
+        
+        .trust-badge {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-top: 10px;
+        }
+        
+        /* Stats Bar */
+        .stats-bar {
+            background: #f8fafc;
+            padding: 40px 0;
+            text-align: center;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .stat {
+            padding: 20px;
+        }
+        
+        .stat-number {
+            font-size: 42px;
+            font-weight: 800;
+            color: #2563eb;
+            margin-bottom: 8px;
+        }
+        
+        .stat-label {
+            font-size: 16px;
+            color: #64748b;
+        }
+        
+        /* Problem Section */
+        .problem-section {
+            padding: 80px 0;
+            background: #fff;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-header h2 {
+            font-size: 40px;
+            font-weight: 800;
+            color: #1a1a1a;
+            margin-bottom: 16px;
+        }
+        
+        .section-header p {
+            font-size: 20px;
+            color: #64748b;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+        
+        .problem-card {
+            background: #fef2f2;
+            padding: 30px;
+            border-radius: 16px;
+            border-left: 4px solid #ef4444;
+        }
+        
+        .problem-card h3 {
+            font-size: 24px;
+            margin-bottom: 12px;
+            color: #1a1a1a;
+        }
+        
+        .problem-card p {
+            color: #64748b;
+            line-height: 1.7;
+        }
+        
+        .problem-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+        
+        /* How It Works */
+        .how-it-works {
+            padding: 80px 0;
+            background: #f8fafc;
+        }
+        
+        .steps-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+        
+        .step {
+            text-align: center;
+            padding: 30px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            position: relative;
+        }
+        
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: 800;
+            margin: 0 auto 20px;
+        }
+        
+        .step h3 {
+            font-size: 22px;
+            margin-bottom: 12px;
+            color: #1a1a1a;
+        }
+        
+        .step p {
+            color: #64748b;
+            line-height: 1.7;
+        }
+        
+        /* Features */
+        .features-section {
+            padding: 80px 0;
+            background: #fff;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+        
+        .feature-card {
+            padding: 30px;
+            background: #f8fafc;
+            border-radius: 16px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        
+        .feature-icon {
+            font-size: 40px;
+            margin-bottom: 16px;
+        }
+        
+        .feature-card h3 {
+            font-size: 22px;
+            margin-bottom: 12px;
+            color: #1a1a1a;
+        }
+        
+        .feature-card p {
+            color: #64748b;
+            line-height: 1.7;
+        }
+        
+        /* Social Proof */
+        .social-proof {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+        
+        .testimonial {
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .testimonial-text {
+            font-size: 18px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+        
+        .testimonial-author {
+            font-weight: 600;
+            font-size: 16px;
+        }
+        
+        .testimonial-role {
+            font-size: 14px;
+            opacity: 0.8;
+            margin-top: 4px;
+        }
+        
+        /* Pricing Preview */
+        .pricing-section {
+            padding: 80px 0;
+            background: #f8fafc;
+        }
+        
+        .pricing-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .pricing-card {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            text-align: center;
+        }
+        
+        .pricing-card.featured {
+            border: 3px solid #2563eb;
+            transform: scale(1.05);
+        }
+        
+        .pricing-badge {
+            background: #2563eb;
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+        
+        .pricing-card h3 {
+            font-size: 28px;
+            margin-bottom: 12px;
+            color: #1a1a1a;
+        }
+        
+        .price {
+            font-size: 48px;
+            font-weight: 800;
+            color: #2563eb;
+            margin: 20px 0;
+        }
+        
+        .price-period {
+            font-size: 18px;
+            color: #64748b;
+            font-weight: 400;
+        }
+        
+        .features-list {
+            list-style: none;
+            margin: 30px 0;
+            text-align: left;
+        }
+        
+        .features-list li {
+            padding: 12px 0;
+            color: #64748b;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .features-list li:before {
+            content: "✓";
+            color: #10b981;
+            font-weight: bold;
+            margin-right: 12px;
+        }
+        
+        /* FAQ */
+        .faq-section {
+            padding: 80px 0;
+            background: #fff;
+        }
+        
+        .faq-container {
+            max-width: 800px;
+            margin: 60px auto 0;
+        }
+        
+        .faq-item {
+            background: #f8fafc;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .faq-question {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 12px;
+        }
+        
+        .faq-answer {
+            color: #64748b;
+            line-height: 1.7;
+        }
+        
+        /* Email Signup */
+        .signup-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .signup-form {
+            max-width: 600px;
+            margin: 40px auto 0;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .email-input {
+            flex: 1;
+            min-width: 280px;
+            padding: 18px 24px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+        }
+        
+        .submit-button {
+            background: #1a1a1a;
+            color: white;
+            padding: 18px 40px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .submit-button:hover {
+            background: #333;
+        }
+        
+        .privacy-note {
+            font-size: 14px;
+            opacity: 0.8;
+            margin-top: 16px;
+        }
+        
+        /* Footer */
+        footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 40px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-section h4 {
+            font-size: 18px;
+            margin-bottom: 16px;
+        }
+        
+        .footer-section a {
+            display: block;
+            color: #94a3b8;
+            text-decoration: none;
+            margin-bottom: 10px;
+            transition: color 0.3s;
+        }
+        
+        .footer-section a:hover {
+            color: white;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #333;
+            color: #94a3b8;
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero .subtitle {
+                font-size: 18px;
+            }
+            
+            .section-header h2 {
+                font-size: 32px;
+            }
+            
+            .signup-form {
+                flex-direction: column;
+            }
+            
+            .email-input {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <a href="#" class="logo">🛡️ FamGuard</a>
+            <a href="#signup" class="nav-cta">Get Early Access</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Protect Your Family from<br>Deepfake Voice Scams</h1>
+            <p class="subtitle">AI scammers can clone voices in seconds. FamGuard uses simple challenge questions to verify it's really your loved one calling.</p>
+            <div class="hero-cta">
+                <a href="#signup" class="cta-button">Join the Waitlist - It's Free</a>
+                <p class="trust-badge">✨ Launching Soon | No Credit Card Required</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Bar -->
+    <section class="stats-bar">
+        <div class="container">
+            <div class="stats-container">
+                <div class="stat">
+                    <div class="stat-number">$12.5B</div>
+                    <div class="stat-label">Lost to scams in 2024</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">3,000%</div>
+                    <div class="stat-label">Increase in deepfake fraud</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">3 Seconds</div>
+                    <div class="stat-label">All scammers need to clone a voice</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="problem-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>The Threat Is Real</h2>
+                <p>Scammers use AI to clone voices from social media, phone calls, or public recordings. Then they call your family pretending to be you—or someone you love.</p>
+            </div>
+            
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <div class="problem-icon">😱</div>
+                    <h3>"Grandma, I've Been Arrested"</h3>
+                    <p>Scammers call elderly parents using AI-cloned voices of their grandchildren, claiming emergencies and demanding money immediately.</p>
+                </div>
+                
+                <div class="problem-card">
+                    <div class="problem-icon">🎭</div>
+                    <h3>Perfect Voice Clones</h3>
+                    <p>Modern AI can clone any voice from just 3 seconds of audio. Your loved ones won't be able to tell the difference.</p>
+                </div>
+                
+                <div class="problem-card">
+                    <div class="problem-icon">💸</div>
+                    <h3>Billions Lost Every Year</h3>
+                    <p>Americans lost $12.5 billion to fraud in 2024, with deepfake scams growing 3,000% year over year.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <h2>How FamGuard Works</h2>
+                <p>Simple, effective protection in three easy steps</p>
+            </div>
+            
+            <div class="steps-container">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Set Up Questions</h3>
+                    <p>Create 3-5 personal questions only your family would know. "What's our dog's name?" or "Where did we vacation in 2022?"</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Suspicious Call?</h3>
+                    <p>When you receive a suspicious call, tap "Verify Caller" in the app. We'll instantly send a notification to your family member.</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Get Instant Proof</h3>
+                    <p>Your family member answers the question on their phone. If they can't answer correctly in 60 seconds, you'll know it's a scam.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Built for Families</h2>
+                <p>Everything you need to protect your loved ones</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Instant Verification</h3>
+                    <p>Results in under 10 seconds. Fast enough to verify during a call.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">👨‍👩‍👧‍👦</div>
+                    <h3>Unlimited Family Members</h3>
+                    <p>Protect your entire family with one subscription. Add parents, siblings, and kids.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Private & Secure</h3>
+                    <p>Your questions and answers are encrypted. We never share your family's information.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3>Works Everywhere</h3>
+                    <p>iOS and Android support. Works with any phone call or messaging app.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">👴</div>
+                    <h3>Senior-Friendly</h3>
+                    <p>Simple interface designed for all ages. No technical knowledge required.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Verification History</h3>
+                    <p>Track all verification attempts. See patterns and stay informed.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Proof -->
+    <section class="social-proof">
+        <div class="container">
+            <div class="section-header">
+                <h2 style="color: white;">What People Are Saying</h2>
+                <p style="color: rgba(255,255,255,0.9);">Join thousands protecting their families</p>
+            </div>
+            
+            <div class="testimonial-grid">
+                <div class="testimonial">
+                    <p class="testimonial-text">"My 82-year-old mother almost fell for a scam call claiming to be my voice. FamGuard would have stopped it immediately."</p>
+                    <div class="testimonial-author">Sarah M.</div>
+                    <div class="testimonial-role">Phoenix, AZ</div>
+                </div>
+                
+                <div class="testimonial">
+                    <p class="testimonial-text">"Finally, something that's actually simple enough for my parents to use. The setup took 5 minutes."</p>
+                    <div class="testimonial-author">James T.</div>
+                    <div class="testimonial-role">Austin, TX</div>
+                </div>
+                
+                <div class="testimonial">
+                    <p class="testimonial-text">"As someone who works in cybersecurity, I'm impressed. This is exactly the right solution for deepfake scams."</p>
+                    <div class="testimonial-author">Dr. Lisa Chen</div>
+                    <div class="testimonial-role">Security Researcher</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Preview -->
+    <section class="pricing-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Simple, Affordable Protection</h2>
+                <p>Launch pricing - lock in now before prices increase</p>
+            </div>
+            
+            <div class="pricing-cards">
+                <div class="pricing-card">
+                    <h3>Free</h3>
+                    <div class="price">$0<span class="price-period">/month</span></div>
+                    <ul class="features-list">
+                        <li>1 family group (5 members)</li>
+                        <li>3 challenge questions</li>
+                        <li>20 verifications/month</li>
+                        <li>Basic support</li>
+                    </ul>
+                </div>
+                
+                <div class="pricing-card featured">
+                    <div class="pricing-badge">MOST POPULAR</div>
+                    <h3>Family Plan</h3>
+                    <div class="price">$3.99<span class="price-period">/month</span></div>
+                    <ul class="features-list">
+                        <li>Unlimited family members</li>
+                        <li>Unlimited questions</li>
+                        <li>Unlimited verifications</li>
+                        <li>Priority support</li>
+                        <li>Ad-free experience</li>
+                        <li>Verification history</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Frequently Asked Questions</h2>
+            </div>
+            
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">How is this different from caller ID?</div>
+                    <div class="faq-answer">Caller ID can be easily spoofed by scammers. FamGuard verifies the actual person, not just the phone number. Even if a scammer uses your loved one's number, they won't be able to answer your family's secret questions.</div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">What if my family member doesn't have their phone?</div>
+                    <div class="faq-answer">If they can't access their phone to answer the verification, that's your red flag that something might be wrong. In an actual emergency, they can always call you back once they have their phone, or you can verify through alternative means.</div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">Is this secure? Could scammers find my questions online?</div>
+                    <div class="faq-answer">Your questions should be personal knowledge that's not posted online. For example, "What's our dog's name?" is perfect if you haven't posted your dog's name publicly. We also encrypt all questions and never share them with third parties.</div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">Do both people need the app?</div>
+                    <div class="faq-answer">Yes, both people need FamGuard installed. This ensures that verification requests are delivered instantly via push notification. The setup takes less than 5 minutes for each family member.</div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">What if I get a verification request I didn't send?</div>
+                    <div class="faq-answer">This could mean someone is trying to verify you, or there's been a mistake. You'll see who sent the request, and you can always contact them directly to confirm. All verification attempts are logged in your history.</div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">When will FamGuard launch?</div>
+                    <div class="faq-answer">We're currently in development and plan to launch our beta in Q2 2025. Join our waitlist to get early access and lock in special launch pricing.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Email Signup -->
+    <section class="signup-section" id="signup">
+        <div class="container">
+            <h2 style="font-size: 40px; margin-bottom: 20px;">Get Early Access</h2>
+            <p style="font-size: 20px; margin-bottom: 30px; opacity: 0.95;">Join the waitlist and be the first to protect your family</p>
+            
+            <form class="signup-form" id="signupForm">
+                <input type="email" class="email-input" placeholder="Enter your email address" required id="emailInput">
+                <button type="submit" class="submit-button">Join Waitlist</button>
+            </form>
+            
+            <p class="privacy-note">🔒 We respect your privacy. No spam, ever. Unsubscribe anytime.</p>
+            <p style="margin-top: 30px; font-size: 18px;">✨ <strong>Early Access Bonus:</strong> First 1,000 sign-ups get 50% off for life</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>🛡️ FamGuard</h4>
+                    <p style="color: #94a3b8; margin-top: 10px;">Protecting families from deepfake voice scams with simple, effective verification.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Product</h4>
+                    <a href="#features">Features</a>
+                    <a href="#pricing">Pricing</a>
+                    <a href="#faq">FAQ</a>
+                    <a href="#signup">Get Early Access</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <a href="#">About Us</a>
+                    <a href="#">Blog</a>
+                    <a href="#">Contact</a>
+                    <a href="#">Press Kit</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Security</a>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 FamGuard. All rights reserved.</p>
+            </div>
+        </div>
+        
+    </footer>
+
+    <!-- Simple Form Handler -->
+    <script>
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('emailInput').value;
+            
+            // Replace with your actual form handler (Google Forms, Mailchimp, etc.)
+            alert('Thanks for joining! We\'ll send you updates at: ' + email);
+            
+            // Reset form
+            document.getElementById('emailInput').value = '';
+        });
+    </script>
+</body>
+</html>
